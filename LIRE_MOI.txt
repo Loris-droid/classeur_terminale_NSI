@@ -1,0 +1,53 @@
+LES TOURS DE HANOI — LORIS HUON — NSI
+
+LANCEMENT
+1. Extraire entièrement l'archive ZIP.
+2. Ouvrir un terminal dans le dossier extrait.
+3. Installer Pyxel : python -m pip install -r requirements.txt
+4. Lancer le jeu : python hanoi_pyxel.py
+Sur certains Mac/Linux, utiliser python3 à la place de python.
+
+FICHIERS
+- hanoi_pyxel.py : classe JeuHanoi, interface graphique Pyxel.
+- HANOI_Huon_Loris.py : fonctions des parties A, B et C regroupées.
+- HANOI_C_Huon_Loris_Pyxel.ipynb : partie C complétée et adaptée à Pyxel.
+- requirements.txt : dépendance nécessaire au jeu.
+
+COMMANDES
+- Clic sur une tour, puis sur une autre : déplacer le disque du sommet.
+- Touches 1, 2, 3 : sélectionner les tours A, B, C.
+- Clic une deuxième fois sur la même tour : désélectionner.
+- Espace / AUTO : résoudre depuis la position actuelle, ou mettre en pause.
+- N / PAS : effectuer un coup de la solution.
+- U / ANNULER : revenir d'un coup en arrière.
+- R / REJOUER : recommencer.
+- Boutons - et + : changer le nombre de disques (1 à 8) et recommencer.
+- VITESSE : lente, normale ou rapide.
+- Échap : fermer la fenêtre.
+Un déplacement en cours se termine avant un nouveau déplacement ou une annulation.
+
+LIEN AVEC LES NOTEBOOKS
+Les fonctions creer_pile, est_vide, empiler, depiler, sommet,
+mettre_disques, creation_tours, deplacer, resoudre et nb_etapes sont
+reprises des parties A/B et corrigées au besoin.
+Le module utilise l'implémentation avec listes, comme tes modules.
+La classe Pile et sommet_2 sont conservées pour comparaison.
+Un booléen renvoyé par deplacer permet à l'interface de savoir si le coup est légal.
+nb_etapes traite aussi n = 0. L'import invalide avec un tiret est remplacé
+par un import du module unique HANOI_Huon_Loris.
+
+Partie C : pile_vers_tableau restaure la pile à l'aide d'une pile temporaire ;
+tours_vers_matrice produit la matrice ; les affichages texte sont conservés.
+resoudre_affichage correspond à la résolution de l'exercice 11 avec affichage.
+L'exercice 13 utilise affichage_pyxel à la place d'ipycanvas.
+Dans le notebook, resoudre conserve la signature à six paramètres de la partie C.
+Dans le module, resoudre garde la signature à cinq paramètres de la partie B.
+
+PYXEL ET NOTEBOOKS
+Le jeu ouvre une fenêtre sur l'ordinateur qui exécute Python.
+Il est prévu pour un Python local avec accès à un écran.
+Un serveur de notebooks distant n'affiche pas forcément cette fenêtre chez toi.
+Le notebook demande Jupyter ; il n'est pas nécessaire pour lancer le jeu.
+Le jeu n'utilise aucune image, aucun son ni aucun service en ligne.
+
+Documentation de Pyxel : https://github.com/kitao/pyxel
