@@ -26,42 +26,12 @@ def depiler(pile):
     return pile.pop()
 
 
-class Pile:
-    '''Deuxième implémentation conservée pour comparaison avec la partie A.'''
-
-    def __init__(self):
-        self.liste = []
-
-    def est_vide(self):
-        return self.liste == []
-
-    def empiler(self, element):
-        self.liste.append(element)
-
-    def depiler(self):
-        if self.est_vide():
-            raise IndexError('pile vide')
-        return self.liste.pop()
-
-    def __repr__(self):
-        return repr(self.liste)
-
-
 def sommet(pile):
     '''Renvoie le sommet sans modifier la pile (version avec des listes).'''
     if est_vide(pile):
         raise IndexError('pile vide')
     valeur = depiler(pile)
     empiler(pile, valeur)
-    return valeur
-
-
-def sommet_2(pile):
-    '''Même opération pour la classe Pile, en corrigeant l'appel à depiler().'''
-    if pile.est_vide():
-        raise IndexError('pile vide')
-    valeur = pile.depiler()
-    pile.empiler(valeur)
     return valeur
 
 
@@ -93,16 +63,6 @@ def deplacer(tours, origine, cible):
         return True
     return False
 
-
-def resoudre(tours, n, origine, cible, interm):
-    '''Résolution récursive de la partie B, sans affichage.'''
-    if n < 0:
-        raise ValueError('n doit être positif ou nul')
-    if n == 0:
-        return
-    resoudre(tours, n - 1, origine, interm, cible)
-    deplacer(tours, origine, cible)
-    resoudre(tours, n - 1, interm, cible, origine)
 
 
 def nb_etapes(n):
@@ -137,42 +97,6 @@ def pile_vers_tableau(pile, n):
 def tours_vers_matrice(tours, n):
     '''Convertit les trois piles sans les modifier.'''
     return [pile_vers_tableau(pile, n) for pile in tours]
-
-
-def affichage_matrice(matrice, n):
-    '''Affichage simple de la partie C.'''
-    for j in range(n - 1, -1, -1):
-        ligne = ''
-        for i in range(3):
-            valeur = matrice[i][j]
-            ligne += ' ' + ('|' if valeur == 0 else str(valeur))
-        print(ligne)
-
-
-def affichage_tours(tours, n):
-    affichage_matrice(tours_vers_matrice(tours, n), n)
-    print('=======')
-
-
-def resoudre_affichage(tours, n_disques, n, origine, cible, interm):
-    '''Version de la partie C : affiche uniquement après chaque déplacement.'''
-    if n == 0:
-        return
-    resoudre_affichage(tours, n_disques, n - 1, origine, interm, cible)
-    deplacer(tours, origine, cible)
-    affichage_tours(tours, n_disques)
-    resoudre_affichage(tours, n_disques, n - 1, interm, cible, origine)
-
-
-def affichage_complexe(matrice, n):
-    '''Représente le disque k par 2k + 1 symboles =.'''
-    for j in range(n - 1, -1, -1):
-        ligne = []
-        for i in range(3):
-            k = matrice[i][j]
-            dessin = '|' if k == 0 else '=' * (2 * k + 1)
-            ligne.append(dessin.center(2 * n + 1))
-        print(' '.join(ligne))
 
 
 def preparer_solution(tours, n, cible=2):
