@@ -47,9 +47,9 @@ class JeuHanoi:
             if self.attente >= 15:
                 self.attente = 0
                 self.prochain_coup()
-        if pyxel.btnp(pyxel.KEY_U): # detection appui sur la touche U
+        if pyxel.btnp(pyxel.KEY_U): # détection appui sur la touche U
             self.annuler()# appel fonction annuler 
-        if pyxel.btnp(pyxel.KEY_R):# detection appui sur la touche R
+        if pyxel.btnp(pyxel.KEY_R):# détection appui sur la touche R
             self.recommencer()# appel fonction recommencer
 
     def choisir_tour(self, indice):
@@ -71,7 +71,7 @@ class JeuHanoi:
             if deplacer(self.tours, origine, indice):
                 self.message = "Deplacement effectue"
                 self.plan = None 
-                self.historique.append((origine, indice))# si le coup est reussi on ajoute le couple a la fin de l'historique
+                self.historique.append((origine, indice))# si le coup est réussi on ajoute le couple a la fin de l'historique
             else:
                 self.message = "Deplacement interdit"
 
@@ -84,29 +84,29 @@ class JeuHanoi:
             return
         origine, cible = self.plan.pop(0)
         if deplacer(self.tours, origine, cible):
-            self.historique.append((origine, cible))# si le coup est reussi on ajoute le couple a la fin de l'historique
+            self.historique.append((origine, cible))# si le coup est réussi on ajoute le couple a la fin de l'historique
             self.selection = None
             self.message = "Coup automatique effectue"
 
     def annuler(self):
         self.automatique = False # on arrete le mode auto
         self.selection = None# on efface la selection
-        self.plan = None# on efface le plan de resolution
+        self.plan = None# on efface le plan de résolution
         if self.historique:# si l'historique n'est pas vide
-            origine, cible = self.historique.pop()#on retire le dernier coup de l'historique et on recupere ses valeurs
-            deplacer(self.tours, cible, origine)#on effectue le deplacement mais inverse (cible vers origine)
-            self.message = "Dernier coup annule"# on previens l'utilisateur
+            origine, cible = self.historique.pop()#on retire le dernier coup de l'historique et on récupere ses valeurs
+            deplacer(self.tours, cible, origine)#on effectue le déplacement mais inversé (cible vers origine)
+            self.message = "Dernier coup annule"# on préviens l'utilisateur
         else:
-            self.message = "Aucun coup a annuler"# on previens l'utilisateur que il n'y a pas de coup a annuler
+            self.message = "Aucun coup a annuler"# on préviens l'utilisateur que il n'y a pas de coups a annuler
 
     def recommencer(self):
         self.tours = creation_tours(self.n) # recrée 3 piles
         self.selection = None# on efface la selection
         self.historique = []# on efface l'historique des coups joués
-        self.plan = None# on efface le plan de resolution
+        self.plan = None# on efface le plan de résolution
         self.automatique = False# on arrete le mode auto
         self.attente = 0# on remet le compteur a 0
-        self.message = "Nouvelle partie"# on previens l'utilisateur que une nouvelle partie est lancée
+        self.message = "Nouvelle partie"# on préviens l'utilisateur que une nouvelle partie est lancée
 
     def draw(self):
         pyxel.cls(0)
@@ -129,8 +129,8 @@ class JeuHanoi:
                     pyxel.rect(x, y, largeur, 15, couleur)
                     pyxel.text(centre - 2, y + 4, str(disque), 0)
         pyxel.text(10, 205, self.message, 7)
-        pyxel.text(10, 216, "Coups : " + str(len(self.historique)), 7)# affichage du nombre de coup joues dans l'historique 
-        pyxel.text(125, 216, "Minimum au depart : " + str(nb_etapes(self.n)), 7)#affiche le minimum de coups pour resoudre le jeu 
+        pyxel.text(10, 216, "Coups : " + str(len(self.historique)), 7)# affichage du nombre de coups joues dans l'historique 
+        pyxel.text(125, 216, "Minimum au depart : " + str(nb_etapes(self.n)), 7)#affiche le minimum de coups pour résoudre le jeu 
         pyxel.text(10, 228, "Clic ou 1, 2, 3 : jouer", 6)
         pyxel.text(10, 240, "ESPACE : auto  N : pas  U : annuler  R : rejouer", 6)
 
