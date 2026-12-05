@@ -1,0 +1,25 @@
+a partir de ces notebooks et de ces modules. construit une interface graphique comme Hanoi_pratique_C.mais en pyxel.
+en pj : 
+ds2A_Huon_Loris-module.py
+ds2A-Huon-Loris.ipynb
+ds2B-Huon-Loris.ipynb
+ds2B-Huon-Loris-module.py
+HANOI_Pratique_C.ipynb
+
+reponse : 
+Voici ton interface **Pyxel**, basée sur tes modules et la partie C : disques animés, jeu à la souris, résolution automatique, pas à pas et annulation.
+
+
+
+Télécharge Hanoi_Pyxel_Loris.zip[Hanoi_Pyxel_Loris.zip](sandbox:/workspace/scratch/d0db77c6a14e/Hanoi_Pyxel_Loris.zip) : le jeu, le module et le notebook complété sont inclus.
+
+**Pour lancer le jeu**, extrais l’archive, puis exécute dans son dossier :
+
+```bash
+python -m pip install pyxel
+python hanoi_pyxel.py
+```
+
+Clique sur une tour de départ, puis sur la destination. **Espace** lance ou suspend la résolution, **N** avance d’un coup, **U** annule et **R** recommence.
+
+Les commandes ont été vérifiées et la résolution testée sur **363 positions légales**. 🦆
