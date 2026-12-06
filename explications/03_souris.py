@@ -20,19 +20,17 @@ class JeuHanoi:
         pyxel.run(self.update, self.draw)
 
     def update(self):
-        # Une touche indique d'abord le départ puis l'arrivée.
         if pyxel.btnp(pyxel.KEY_1):
             self.choisir_tour(0)
         if pyxel.btnp(pyxel.KEY_2):
             self.choisir_tour(1)
         if pyxel.btnp(pyxel.KEY_3):
             self.choisir_tour(2)
-        # Un clic dans la zone des tours fait la même chose que les touches.
-        if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):# detection d'un clic sur le bouton gauche de la souris
-            x, y = pyxel.mouse_x, pyxel.mouse_y#recuperation coordonnées x et y du clic 
-            if 0 <= x < 360 and 40 <= y < 200:# verification que le clic se situe dans la zone des tours 
+        if pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):# détection d'un clic sur le bouton gauche de la souris
+            x, y = pyxel.mouse_x, pyxel.mouse_y#récupération coordonnées x et y du clic 
+            if 0 <= x < 360 and 40 <= y < 200:# vérification que le clic se situe dans la zone des tours 
                 indice = x // 120 # divise la fenetre en  parties qui donne 0, 1, 2
-                self.choisir_tour(indice)# appele de la methode choisir_tour avec l'indice de la tour choisie
+                self.choisir_tour(indice)# appele de la méthode choisir_tour avec l'indice de la tour choisie
 
     def choisir_tour(self, indice):
         if self.selection is None:
@@ -59,7 +57,6 @@ class JeuHanoi:
 
         for i in range(3):
             centre = self.centres[i]
-            # Une tour est une tige verticale et un socle horizontal.
             pyxel.rect(centre - 2, 60, 4, self.base - 60, 7)
             pyxel.rect(centre - 50, self.base, 100, 4, 7)
             pyxel.text(centre - 3, 195, str(i + 1), 7)

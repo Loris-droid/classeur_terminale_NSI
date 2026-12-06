@@ -15,7 +15,7 @@ class JeuHanoi:
         self.tours = creation_tours(self.n)
         self.centres = (60, 180, 300)
         self.base = 185
-        self.selection = None # pas de selction de tours au début
+        self.selection = None # pas de selection de tours au début
         self.message = "Choisis une tour avec 1, 2 ou 3" #stockage d'un message a faire afficher par draw
         pyxel.run(self.update, self.draw)
 
@@ -52,7 +52,6 @@ class JeuHanoi:
 
         for i in range(3):
             centre = self.centres[i]
-            # Une tour est une tige verticale et un socle horizontal.
             pyxel.rect(centre - 2, 60, 4, self.base - 60, 7)
             pyxel.rect(centre - 50, self.base, 100, 4, 7)
             pyxel.text(centre - 3, 195, str(i + 1), 7)
@@ -66,8 +65,8 @@ class JeuHanoi:
                     couleur = 7 + disque
                     pyxel.rect(x, y, largeur, 15, couleur)
                     pyxel.text(centre - 2, y + 4, str(disque), 0)
-        pyxel.text(10, 215, self.message, 7) # affichege du message suivant les touche dans choisir_tour
-        pyxel.text(10, 230, "Touches 1, 2, 3 : depart puis arrivee", 6)# affichege des touches disponibles 
+        pyxel.text(10, 215, self.message, 7) # affichage du message suivant les touche dans choisir_tour
+        pyxel.text(10, 230, "Touches 1, 2, 3 : depart puis arrivee", 6)# affichage des touches disponibles 
 
 if __name__ == "__main__":
     JeuHanoi()

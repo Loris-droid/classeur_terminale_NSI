@@ -34,22 +34,22 @@ class JeuHanoi:
             if 0 <= x < 360 and 40 <= y < 200:
                 indice = x // 120
                 self.choisir_tour(indice)
-        if pyxel.btnp(pyxel.KEY_SPACE): # detection de l'appui sur la touche espace 
-            self.automatique = not self.automatique#inversement du booleen du mode autom
+        if pyxel.btnp(pyxel.KEY_SPACE): # détection de l'appui sur la touche espace 
+            self.automatique = not self.automatique# inversement du booleen du mode autom
             self.message = "Auto en cours" if self.automatique else "Pause"#affichage d'un message en fonction de l'activation du mode 
-        if pyxel.btnp(pyxel.KEY_N): # detection de l'appui sur la touche N
-            self.automatique = False #desactivation du mode auto
+        if pyxel.btnp(pyxel.KEY_N): # détection de l'appui sur la touche N
+            self.automatique = False #désactivation du mode auto
             self.prochain_coup()# jouer le prochain coup 
 
         if self.automatique: # si le mode auto est activé
-            self.attente += 1 # on incremente de 1 le compteur
-            if self.attente >= 15:  # si le compteur est superieur ou égal à 15 (0.5s)
+            self.attente += 1 # on incrémente de 1 le compteur
+            if self.attente >= 15:  # si le compteur est supérieur ou égal à 15 (0.5s)
                 self.attente = 0 # on remet le compteur a 0
                 self.prochain_coup()# on joue le prochain coup
 
     def choisir_tour(self, indice):
         if self.automatique:# si mode auto actif on ne peut pas choisir de tour 
-            self.message = "Mets la resolution en pause" # on affiche un message pour prevenir l'utilisateur 
+            self.message = "Mets la resolution en pause" # on affiche un message pour prévenir l'utilisateur 
             return # on quitte la fonction 
         if self.selection is None:
             if est_vide(self.tours[indice]):
@@ -65,21 +65,21 @@ class JeuHanoi:
             self.selection = None
             if deplacer(self.tours, origine, indice):
                 self.message = "Deplacement effectue"
-                self.plan = None  # si un coup est reussi on efface le plan pour recalculer si on relance le mode auto 
+                self.plan = None  # si un coup manuel est reussi on efface le plan pour recalculer si on relance le mode auto 
             else:
                 self.message = "Deplacement interdit"
 
-    def prochain_coup(self): # crea méthode prochain coup 
+    def prochain_coup(self): # création méthode prochain coup 
         if self.plan is None: # si le plan est vide
-            self.plan = preparer_solution(self.tours, self.n)# on prepare un nouveau plan 
+            self.plan = preparer_solution(self.tours, self.n)# on prépare un nouveau plan 
         if not self.plan: # si le plan est vide
             self.automatique = False# on arrete le mode auto
-            self.message = "Tous les disques sont sur la tour C"# on previens l'utilisateur 
+            self.message = "Tous les disques sont sur la tour C"# on préviens l'utilisateur 
             return # on quitte la fonction 
         origine, cible = self.plan.pop(0) # on retire le premier couple de la liste du plan et on le stocke dans origine et cible
-        if deplacer(self.tours, origine, cible):# on applique le deplacement du disque
+        if deplacer(self.tours, origine, cible):# on applique le déplacement du disque
             self.selection = None # on efface la selection
-            self.message = "Coup automatique effectue"# on previens l'utilisateur 
+            self.message = "Coup automatique effectue"# on préviens l'utilisateur 
 
     def draw(self):
         pyxel.cls(0)
