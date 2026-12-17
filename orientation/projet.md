@@ -15,3 +15,10 @@ IUT de Lannion
   voir pour immersions ? (site en maintenance le 17/12/2027)  
   possibilitée dans plein de villes (St-Malo, Caen, Rouen, Béthune, Clermont, Colmar, etc...)  
   28 formations en tt  
+
+  
+bts 
+but mmi plusieurs parcours 
+ensibs en direct
+esir rennes //
+enib //
